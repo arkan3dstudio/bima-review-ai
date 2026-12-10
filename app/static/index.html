@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIMA Review · Asisten Review Proposal Hibah</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="seal" aria-hidden="true">B</span>
+      <span><strong>BIMA Review</strong><small>Asisten review proposal hibah</small></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#model">Model AI</a>
+      <a href="#upload">Review</a>
+      <a href="#results">Hasil</a>
+    </nav>
+    <span id="modelbadge" class="badge idle" title="Status model AI">Model belum diverifikasi</span>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Penelitian &amp; Pengabdian kepada Masyarakat</p>
+    <h1>Telaah proposal hibah <em>berbasis panduan resmi</em></h1>
+    <p class="lede">Periksa kepatuhan format, kelengkapan substansi, dan simulasi skor rubrik sebelum proposal diajukan. Setiap kutipan bukti dicocokkan otomatis dengan dokumen Anda.</p>
+    <ol class="steps" aria-label="Alur kerja">
+      <li><span>1</span>Pilih &amp; verifikasi model</li>
+      <li><span>2</span>Unggah proposal</li>
+      <li><span>3</span>Baca hasil &amp; unduh laporan</li>
+    </ol>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="model" class="panel">
+    <div class="sectionhead"><span class="num">1</span><div><h2>Model AI</h2><p>Pilih model dari katalog OpenRouter, lalu klik <b>Proses Verifikasi</b>. Verifikasi mengecek API key dan ketersediaan model tanpa biaya token.</p></div></div>
+    <div class="synccard">
+      <div><strong id="synctitle">Katalog model</strong><span id="syncinfo" class="muted">Memuat daftar model…</span></div>
+      <button id="sync" type="button" class="secondary">⟳ Sinkronkan model</button>
+    </div>
+    <div class="modelgrid">
+      <label>Cari model<input id="modelsearch" type="search" placeholder="mis. claude, gemini, gpt, deepseek…" autocomplete="off"></label>
+      <label>Model<select id="modelselect" aria-describedby="verifystate"></select></label>
+      <button id="verify" type="button" class="outline">Proses Verifikasi</button>
+    </div>
+    <p id="modelmeta" class="muted"></p>
+    <div id="verifystate" class="state idle" role="status">Belum diverifikasi. Pilih model lalu klik Proses Verifikasi.</div>
+  </section>
+
+  <section id="upload" class="panel">
+    <div class="sectionhead"><span class="num">2</span><div><h2>Unggah proposal</h2><p>Pilih tahun panduan dan skema, lalu unggah proposal beserta lampiran pendukung.</p><p id="guidelabel" class="muted"></p></div></div>
+    <form id="form">
+      <div class="two">
+        <label>Tahun panduan<select name="year" id="year"></select></label>
+        <label>Skema<select name="scheme" id="scheme"></select></label>
+      </div>
+      <label class="drop"><span class="droptitle">Proposal utama</span><span class="hint">PDF atau DOCX</span><input type="file" name="proposal" accept=".pdf,.docx" required></label>
+      <label class="drop"><span class="droptitle">Lampiran opsional</span><span class="hint">RAB, rekam jejak, surat mitra, atau dokumen pendukung · maksimal 2 file</span><input type="file" name="attachments" accept=".pdf,.docx,.xlsx" multiple></label>
+      <label class="consent"><input type="checkbox" id="consent" required> <span>Saya menyetujui pengiriman isi dokumen ke OpenRouter dan penyedia model yang dipilih, dan saya berwenang membagikan dokumen ini.</span></label>
+      <div class="actions">
+        <button id="submit" type="submit" disabled>Jalankan review →</button>
+        <span id="submithint" class="muted">Verifikasi model terlebih dahulu.</span>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="results" hidden>
+    <div class="resulthead">
+      <div><p class="eyebrow">Laporan telaah</p><h2 id="resulttitle" class="display">Hasil evaluasi</h2></div>
+      <div class="btns"><button id="download" class="secondary">Unduh JSON</button><button id="print" class="secondary">Unduh PDF</button></div>
+    </div>
+    <div id="metrics" class="metrics"></div>
+    <section class="panel"><h2>Ringkasan reviewer</h2><p id="summary" class="summary"></p><p id="disclaimer" class="muted"></p><div id="notes"></div></section>
+    <section class="panel"><h2>Pemeriksaan jumlah kata</h2><div id="words"></div></section>
+    <section class="panel" id="rubricpanel"><h2>Rubrik substansi PF</h2><div id="rubric"></div></section>
+    <section class="panel">
+      <div class="resulthead"><h2>Temuan dan rekomendasi</h2><select id="filter" aria-label="Filter temuan"><option value="all">Semua temuan</option><option value="critical">Pelanggaran</option><option value="major">Substansi utama</option><option value="minor">Teknis</option><option value="unverified">Belum terverifikasi (perlu data / kutipan tidak cocok)</option><option value="compliant">Sesuai</option></select></div>
+      <div id="findings"></div>
+    </section>
+  </section>
+</main>
+
+<footer><div class="wrap">BIMA Review · Asisten review proposal hibah · Alat bantu reviewer independen, bukan keputusan resmi BIMA.</div></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
