@@ -55,8 +55,8 @@ location / {
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     client_max_body_size 61m;
-    proxy_read_timeout 360s;
-    proxy_send_timeout 360s;
+    proxy_read_timeout 660s;   # > AI_TIMEOUT (600) agar review panjang tidak diputus proxy
+    proxy_send_timeout 660s;
 }
 ```
 Jangan membuka port publik tanpa autentikasi. APP_PASSWORD kosong hanya untuk pemakaian lokal. Gunakan HTTPS untuk HTTP Basic. Sesuaikan batas proxy jika MAX_UPLOAD_MB diubah. Aplikasi satu worker, satu review serentak; bukan layanan multi-tenant. Jangan gunakan pada dokumen rahasia tanpa memeriksa kebijakan OpenRouter dan penyedia model terkait retensi, pelatihan, dan yurisdiksi data. Dokumen dikirim sebagai teks, bukan gambar.
